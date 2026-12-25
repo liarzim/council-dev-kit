@@ -1,0 +1,8 @@
+{
+  "name": "council-dev-kit",
+  "version": "1.0.0",
+  "description": "Four skills: set up a project's rules, connect the Gemini council, improve a request, review a project. Hebrew and English.",
+  "author": { "name": "Michael Liarzi" },
+  "repository": "https://github.com/liarzim/council-dev-kit",
+  "license": "MIT"
+}

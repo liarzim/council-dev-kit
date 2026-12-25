@@ -1,0 +1,12 @@
+{
+  "name": "council-dev-kit",
+  "description": "A second AI reviews your code, and shared rules and skills guide how it is built. Hebrew and English.",
+  "owner": { "name": "Michael Liarzi" },
+  "plugins": [
+    {
+      "name": "council-dev-kit",
+      "source": "./plugin",
+      "description": "Four skills: set up a project's rules, connect the Gemini council, improve a request, review a project. Hebrew and English."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+name: Council review
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number. Leave empty for a self test.
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: council-${{ github.event.pull_request.number || inputs.pr || 'self-test' }}
+  cancel-in-progress: true
+
+jobs:
+  gemini:
+    if: github.event_name == 'workflow_dispatch' || (!github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: liarzim/council-dev-kit@v1.0.0
+        with:
+          gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
+          pr: ${{ github.event.pull_request.number || inputs.pr }}

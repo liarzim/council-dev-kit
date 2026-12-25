@@ -1,0 +1,6 @@
+{
+  "language": "en",
+  "about": "What the project does, who uses it, and the main technologies.",
+  "focus": "The mistakes that would hurt most in this project.",
+  "neverSend": ["private-folder/", "*.dat", "exact/file.txt"]
+}

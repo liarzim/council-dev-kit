@@ -1,0 +1,23 @@
+name: AI Council review
+description: Gemini reviews the pull request and posts its findings as a comment
+inputs:
+  gemini-api-key:
+    description: Paid Gemini API key
+    required: true
+  pr:
+    description: Pull request number. Empty runs a self test.
+    required: false
+  model:
+    description: Another Gemini model, optional
+    required: false
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: node "$GITHUB_ACTION_PATH/review.mjs"
+      env:
+        GEMINI_API_KEY: ${{ inputs.gemini-api-key }}
+        GITHUB_TOKEN: ${{ github.token }}
+        GEMINI_MODEL: ${{ inputs.model }}
+        PR_NUMBER: ${{ inputs.pr }}
+        SELF_TEST: ${{ inputs.pr == '' }}
